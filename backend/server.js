@@ -13,7 +13,24 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+// CORS configuration – restrict to your frontend domain
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://electovia.vercel.app/' // Replace with your actual Vercel URL after deployment
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps, curl, etc.) or if origin is in allowed list
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true // if you need cookies/sessions
+}));
+
 app.use(express.json());
 
 app.get('/', (req, res) => {
