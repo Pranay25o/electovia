@@ -16,7 +16,7 @@ const app = express();
 // CORS configuration – restrict to your frontend domain
 const allowedOrigins = [
   'http://localhost:3000',
-  'https://electovia.vercel.app/' // Replace with your actual Vercel URL after deployment
+  'https://electovia.vercel.app' // Replace with your actual Vercel URL after deployment
 ];
 
 app.use(cors({
